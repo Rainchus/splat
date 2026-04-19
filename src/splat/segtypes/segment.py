@@ -445,7 +445,7 @@ class Segment:
         ):
             # We need to know the bss space for the segment.
             if isinstance(parent, CommonSegCode):
-                if parent.bss_size is None or parent.bss_size <= 0:
+                if parent.bss_size is None or parent.bss_size < 0:
                     log.error(
                         f"Top-level segment '{parent.name}' is missing a `bss_size` value.\n    A positive `bss_size` value must be defined on the top-level segments that contain '{ret.type}' sections (produced by the '{ret.name}' section)."
                     )
